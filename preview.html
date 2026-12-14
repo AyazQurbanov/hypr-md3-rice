@@ -184,7 +184,7 @@
         `<button class="btn ${t.name===st.theme?"active":""}" data-theme="${t.name}"><span class="dot" style="background:${t.swatch}"></span>${t.label}</button>`
       ).join("");
 
-      const views = [["desktop","Desktop + Kitty"],["dashboard","Dashboard (Super+G)"],["quicksettings","Quick Settings (Super+N)"],["fuzzel","Fuzzel (Super+D)"],["hyprlock","Hyprlock (Super+L)"]];
+      const views = [["desktop","Desktop + Foot"],["dashboard","Dashboard (Super+G)"],["quicksettings","Quick Settings (Super+N)"],["fuzzel","Fuzzel (Super+D)"],["hyprlock","Hyprlock (Super+L)"]];
       document.getElementById("view-bar").innerHTML = views.map(([id,lab]) =>
         `<button class="btn ${id===st.view?"active":""}" data-view="${id}">${lab}</button>`
       ).join("");
@@ -209,7 +209,7 @@
 
       const winEl = document.getElementById("bar-win");
       winEl.style.cssText = pillStyle();
-      winEl.innerHTML = `<span style="width:7px;height:7px;border-radius:999px;background:${c.primary};display:inline-block;"></span>kitty — hypr-md3-rice`;
+      winEl.innerHTML = `<span style="width:7px;height:7px;border-radius:999px;background:${c.primary};display:inline-block;"></span>foot — hypr-md3-rice`;
 
       const clk = document.getElementById("bar-clock");
       clk.style.cssText = "cursor:pointer;" + pillStyle(st.view==="dashboard");
@@ -226,7 +226,7 @@
       kitty.style.cssText = `background:${rgba(c.surface,0.94)};border-color:${rgba(c.primary,0.75)};`;
       kitty.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="win-head" style="border-color:${c.outv};"><span class="mono">kitty — fastfetch + starship</span><span class="mono" style="background:${c.pcont};color:${c.on_pcont};padding:2px 9px;border-radius:999px;font-size:11px;">${th.label}</span></div>
+          <div class="win-head" style="border-color:${c.outv};"><span class="mono">foot — fastfetch + starship</span><span class="mono" style="background:${c.pcont};color:${c.on_pcont};padding:2px 9px;border-radius:999px;font-size:11px;">${th.label}</span></div>
           <div class="mono" style="font-size:12px;line-height:1.7;">
             <div><span style="background:${c.container};color:${c.primary};padding:2px 9px;border-radius:999px 0 0 999px;">EndeavourOS</span><span style="background:${c.pcont};color:${c.on_pcont};padding:2px 9px;border-radius:0 999px 999px 0;">~/hypr-md3-rice · main</span></div>
             <div style="margin-top:6px;"><span style="color:${c.primary};font-weight:700;">❯</span> ./scripts/theme-switch.sh ${th.name}</div>
@@ -304,7 +304,7 @@
       ovFz.classList.toggle("hidden", st.view!=="fuzzel");
       ovFz.innerHTML = `<div class="panel" style="width:100%;max-width:420px;background:${rgba(c.container,0.97)};border-color:${c.outv};display:flex;flex-direction:column;gap:8px;">
         <div style="border-bottom:1px solid ${c.outv};padding-bottom:8px;font-size:13px;"><span style="color:${c.primary};font-weight:600;margin-right:8px;">search</span><span style="color:${c.on_var};">Search applications...</span></div>
-        ${["Kitty Terminal","Helium Browser","AyuGram Desktop","Yazi File Manager","Spotify"].map((a,i)=>`<div style="padding:8px 12px;border-radius:12px;font-size:12px;background:${i===0?c.pcont:"transparent"};color:${i===0?c.on_pcont:c.on_surface};font-weight:${i===0?600:400};">${a}</div>`).join("")}
+        ${["Foot Terminal","Nautilus (MD3 Files)","Helium Browser","AyuGram Desktop","Gradia Screenshot Studio"].map((a,i)=>`<div style="padding:8px 12px;border-radius:12px;font-size:12px;background:${i===0?c.pcont:"transparent"};color:${i===0?c.on_pcont:c.on_surface};font-weight:${i===0?600:400};">${a}</div>`).join("")}
       </div>`;
 
       const ovLock = document.getElementById("ov-lock");

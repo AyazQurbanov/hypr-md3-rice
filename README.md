@@ -51,13 +51,12 @@ hypr-md3-rice/
 │   ├── theme-switch.sh              # Генератор и live-переключатель всех active-theme.*
 │   ├── theme-menu.sh                # Быстрый выбор палитры через Fuzzel (Super + T)
 │   ├── wallpaper-picker.sh          # Выбор обоев из ~/Pictures/Wallpapers и MD3 (Super + Shift + W)
-│   ├── kitty-fastfetch.sh           # Floating Kitty (100x25) со случайным логотипом Fastfetch
-│   ├── launch-yazi.sh               # Floating Yazi (75% экрана монитора)
+│   ├── foot-fastfetch.sh            # Floating Foot (100x25) со случайным логотипом Fastfetch
 │   ├── sys-monitor.sh               # Телеметрия CPU / RAM / GPU (NVIDIA, AMD, Intel) / Disk
 │   ├── weather.sh                   # Погода Open-Meteo (+ fallback wttr.in), без API-ключей
 │   ├── clipboard.sh                 # Обертка над cliphist + wl-copy
 │   ├── night-light.sh               # Управление hyprsunset (4200K)
-│   └── screenshot.sh                # Скриншоты grim + slurp + wl-copy + satty
+│   └── screenshot.sh                # Snipping Tool стек: wayfreeze + slurp + grim + satty + gradia
 └── config/
     ├── hypr/                        # Модульный Hyprland, hyprlock, hypridle
     │   ├── hyprland.conf
@@ -158,7 +157,7 @@ chmod +x install.sh
 
 Что скрипт сделает автоматически:
 1. Создаст бэкап существующих конфигов в `~/.config.bak.YYYYMMDD_HHMMSS`.
-2. Установит Hyprland, AGS/Astal, `swww`, `fuzzel`, `hyprlock`, `hypridle`, `hyprsunset`, `kitty`, `foot`, `fastfetch`, `yazi`, `starship`, `cliphist`, `grim`/`slurp`/`satty`, `helium-browser`, `ayugram-desktop`, `adw-gtk-theme`, `qt5ct`/`qt6ct` и шрифты (`Inter`, `JetBrainsMono Nerd Font`, `Material Symbols Rounded`).
+2. Установит Hyprland, AGS/Astal, `swww`, `fuzzel`, `hyprlock`, `hypridle`, `hyprsunset`, `foot`, `fastfetch`, `nautilus` (GTK4/Libadwaita MD3), `starship`, `cliphist`, `wayfreeze` + `grim` + `slurp` + `satty` + `gradia`, `helium-browser`, `ayugram-desktop`, `adw-gtk-theme`, `qt5ct`/`qt6ct` и шрифты (`Inter`, `JetBrainsMono Nerd Font`, `Material Symbols Rounded`).
 3. Проверит видеокарту через `lspci`: при наличии **NVIDIA** автоматически активирует блок переменных (`LIBVA_DRIVER_NAME=nvidia`, `GBM_BACKEND=nvidia-drm`, `NVD_BACKEND=direct`, `no_hardware_cursors = true`) в `~/.config/hypr/conf.d/hardware.conf`.
 4. Развернет конфиги в `~/.config/`, настроит темный режим GTK и применит тему по умолчанию (`graphite`).
 
@@ -169,24 +168,24 @@ chmod +x install.sh
 
 ## Таблица горячих клавиш
 
-Базовые хоткеи полностью перенесены из [`AyazQurbanov/mangowm-violet-rice`](https://github.com/AyazQurbanov/mangowm-violet-rice) и дополнены управлением виджетами MD3:
+Раскладка хоткеев адаптирована из [`AyazQurbanov/mangowm-violet-rice`](https://github.com/AyazQurbanov/mangowm-violet-rice) и полностью переведена на нативный **Wayland + Material Design 3** стек (`foot`, `fuzzel`, `nautilus` GTK4, `wayfreeze` + `satty` + `gradia`):
 
 | Комбинация | Действие |
 | :--- | :--- |
-| `Super + Enter` | Floating Kitty (`100×25`) со случайным логотипом Fastfetch |
-| `Super + Shift + Enter` | Открыть легкий терминал (`foot`) |
+| `Super + Enter` | Floating **Foot** (`100×25`) со случайным логотипом Fastfetch |
+| `Super + Shift + Enter` | Обычный тайловый терминал **Foot** |
 | `Super + Q` | Закрыть активное окно |
-| `Super + Space` / `Super + D` | Лаунчер приложений (`fuzzel` MD3 Search Bar) |
-| `Super + E` | Floating Yazi (`75%` активного монитора) |
+| `Super + Space` / `Super + D` | Лаунчер приложений (**Fuzzel** MD3 Search Bar) |
+| `Super + E` | **Nautilus** (GNOME Files — GTK4/Libadwaita, автоматически красится в активную тему MD3) |
 | `Super + B` | Helium Browser |
 | `Super + A` | AyuGram Desktop |
 | `Super + F` / `Super + Shift + F` | Полноэкранный режим / Максимизация с баром |
 | `Super + Shift + T` | Переключить тайлинг / floating |
 | `Super + V` | История буфера обмена (`cliphist` + Fuzzel) |
 | `Super + Shift + W` | Выбор обоев (`~/Pictures/Wallpapers` + MD3 обои через `swww`) |
-| `Super + Shift + S` | Скриншот области → буфер + `~/Pictures/Screenshots/` |
-| `Print` | Скриншот области → сразу в буфер обмена |
-| `Super + Print` | Скриншот области → редактор `satty` |
+| `Super + Shift + S` | **Snipping Tool (как в Win 11):** мгновенная заморозка экрана (`wayfreeze`) → область → редактор **Satty** (аннотации, автокопирование и сохранение) |
+| `Print` | Быстрый снип: заморозка экрана (`wayfreeze`) → область → сразу в буфер обмена |
+| `Super + Print` | **Gradia** (GTK4/MD3-студия скриншотов: область/окно/экран + оформление и аннотации) |
 | `Shift + Print` | Скриншот всего экрана → буфер + `~/Pictures/Screenshots/` |
 | `Super + G` / `Super + Tab` | Открыть / скрыть **Desktop Dashboard** (виджеты рабочего стола) |
 | `Super + N` | Открыть / скрыть **Центр управления** (Quick Settings + Theme Picker) |

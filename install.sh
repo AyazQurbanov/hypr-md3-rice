@@ -104,18 +104,20 @@ PACMAN_PKGS=(
   xdg-desktop-portal-gtk
   polkit-kde-agent
 
-  # Launcher, terminals, prompt & utilities
+  # Launcher, terminal (foot), file manager (Nautilus GTK4), Snipping Tool stack & utilities
   fuzzel
-  kitty
   foot
   fastfetch
-  yazi
+  nautilus
+  ffmpegthumbnailer
   starship
   cliphist
   wl-clipboard
+  wayfreeze
   grim
   slurp
   satty
+  gradia
   jq
   curl
   dart-sass
@@ -124,7 +126,6 @@ PACMAN_PKGS=(
   power-profiles-daemon
   network-manager-applet
   pavucontrol
-  thunar
 
   # GTK / Qt theming & icons
   adw-gtk-theme

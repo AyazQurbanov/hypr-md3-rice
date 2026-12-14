@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Launch floating Kitty (100x25 cells) with a random Fastfetch logo
-# Ported from mangowm-violet-rice for Hyprland MD3 Rice (Super + Return)
+# Launch floating Foot (100x25 cells) with a random Fastfetch logo
+# Primary terminal hotkey (Super + Return)
 # ==============================================================================
 set -euo pipefail
 
-exec kitty \
-  --class kitty-float \
-  -o remember_window_size=no \
-  -o initial_window_width=100c \
-  -o initial_window_height=25c \
+exec foot \
+  --app-id=foot-float \
+  --window-size-chars=100x25 \
   sh -c '
     if command -v fastfetch >/dev/null 2>&1; then
       LOGO_DIR="$HOME/.config/fastfetch/logos"

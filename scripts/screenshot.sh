@@ -1,53 +1,81 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Wayland Screenshot Helper (slurp + grim + wl-copy + satty)
-# Modes aligned with mangowm-violet-rice:
-#   area-save  (Super + Shift + S) -> clipboard + ~/Pictures/Screenshots/
-#   area-copy  (Print)             -> clipboard only
-#   area-satty (Super + Print)     -> annotate in satty editor
-#   full       (Shift + Print)     -> full screen save + clipboard
+# Windows 11 Snipping Tool Style Screenshot Suite for Hyprland
+# Stack: wayfreeze (instant screen freeze) + slurp + grim + satty + gradia
+#
+# Modes:
+#   snip      (Super + Shift + S) -> Freeze screen -> select region -> Satty editor (copy & save)
+#   copy      (Print)             -> Freeze screen -> select region -> instant clipboard copy
+#   gradia    (Super + Print)     -> Gradia GTK4/MD3 interactive studio (region/window/full)
+#   full      (Shift + Print)     -> Instant fullscreen capture -> save + clipboard
 # ==============================================================================
 set -euo pipefail
 
-MODE="${1:-area-copy}"
+MODE="${1:-snip}"
 OUT_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
 mkdir -p "$OUT_DIR"
 
 TIMESTAMP="$(date +%Y-%m-%d_%H-%M-%S)"
-SLURP_ARGS=(-b "#11111188" -c "#e2e2e2dd" -w 2)
+SLURP_ARGS=(-b "#11111188" -c "#e2e2e2ee" -w 2)
+
+FREEZE_PID=""
+cleanup() {
+  if [[ -n "$FREEZE_PID" ]]; then
+    kill "$FREEZE_PID" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT
+
+freeze_select() {
+  if command -v wayfreeze >/dev/null 2>&1; then
+    wayfreeze --hide-cursor &
+    FREEZE_PID=$!
+    sleep 0.08
+  fi
+  slurp "${SLURP_ARGS[@]}" || true
+}
 
 case "$MODE" in
-  area-save)
-    REGION="$(slurp "${SLURP_ARGS[@]}")" || exit 0
+  snip)
+    # Windows 11 Win+Shift+S flow: freeze screen -> select region -> Satty annotation/copy/save
+    REGION="$(freeze_select)"
     [[ -z "$REGION" ]] && exit 0
-    FILE="$OUT_DIR/screenshot_${TIMESTAMP}.png"
-    grim -g "$REGION" "$FILE"
-    wl-copy < "$FILE"
-    notify-send -a "Screenshot" -i "$FILE" "Screenshot saved" "$(basename "$FILE") (copied)" || true
+    FILE="$OUT_DIR/snip_${TIMESTAMP}.png"
+    grim -g "$REGION" - | {
+      cleanup
+      satty \
+        --filename - \
+        --output-filename "$FILE" \
+        --copy-command wl-copy \
+        --save-after-copy \
+        --early-exit
+    }
     ;;
-  area-copy)
-    REGION="$(slurp "${SLURP_ARGS[@]}")" || exit 0
+  copy)
+    # Quick frozen snip straight into clipboard
+    REGION="$(freeze_select)"
     [[ -z "$REGION" ]] && exit 0
     grim -g "$REGION" - | wl-copy
-    notify-send -a "Screenshot" "Screenshot" "Область скопирована в буфер обмена" || true
+    cleanup
+    notify-send -a "Snipping Tool" "Screenshot Copied" "Selected region copied to clipboard" || true
     ;;
-  area-satty)
-    REGION="$(slurp "${SLURP_ARGS[@]}")" || exit 0
-    [[ -z "$REGION" ]] && exit 0
-    FILE="$OUT_DIR/satty_${TIMESTAMP}.png"
-    grim -g "$REGION" - | satty \
-      --filename - \
-      --output-filename "$FILE" \
-      --copy-command wl-copy
+  gradia)
+    # Full GTK4 / Material Design 3 screenshot studio (Gradia)
+    if command -v gradia >/dev/null 2>&1; then
+      exec gradia --screenshot=INTERACTIVE
+    else
+      # Graceful fallback to Satty snip mode if Gradia is not installed
+      exec "$0" snip
+    fi
     ;;
   full)
     FILE="$OUT_DIR/screenshot_${TIMESTAMP}.png"
     grim "$FILE"
     wl-copy < "$FILE"
-    notify-send -a "Screenshot" -i "$FILE" "Full screen captured" "$(basename "$FILE") (copied)" || true
+    notify-send -a "Snipping Tool" -i "$FILE" "Full Screen Captured" "$(basename "$FILE") (copied)" || true
     ;;
   *)
-    echo "Usage: $0 {area-save|area-copy|area-satty|full}" >&2
+    echo "Usage: $0 {snip|copy|gradia|full}" >&2
     exit 1
     ;;
 esac
