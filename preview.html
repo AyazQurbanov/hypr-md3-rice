@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyprland Material Design 3 — Interactive 5-Theme Preview</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --card: #15171c;
+      --border: #2a2d36;
+      --fg: #eceef2;
+      --muted: #9aa3b2;
+      --accent: #e2e2e2;
+      --ease-md3: cubic-bezier(0.2, 0.0, 0.0, 1.0);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      background: var(--bg); color: var(--fg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .ctrl-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    h1 { margin: 0; font-size: 16px; font-weight: 600; }
+    .sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .btn {
+      border: 1px solid var(--border); background: transparent; color: var(--fg);
+      border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+      transition: all 180ms var(--ease-md3);
+    }
+    .btn:hover { background: rgba(255,255,255,0.06); }
+    .btn.active { border-color: var(--accent); background: rgba(255,255,255,0.1); }
+    .dot { width: 13px; height: 13px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.35); display: inline-block; }
+
+    /* Monitor Stage */
+    .stage {
+      position: relative; width: 100%; min-height: 610px;
+      border-radius: 22px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 24px 54px rgba(0,0,0,0.55); user-select: none;
+    }
+    .wp-layer { position: absolute; inset: 0; pointer-events: none; }
+    .session { position: relative; z-index: 2; padding: 12px; display: flex; flex-direction: column; gap: 12px; min-height: 610px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px; border: 1px solid;
+      transition: all 200ms var(--ease-md3);
+    }
+    .ws-pill {
+      height: 24px; border-radius: 999px; border: none; cursor: pointer;
+      font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
+      transition: width 260ms var(--ease-md3), background-color 200ms var(--ease-md3);
+    }
+    .grid-main { position: relative; flex: 1; display: grid; grid-template-columns: 7fr 5fr; gap: 12px; }
+    @media (max-width: 820px) { .grid-main { grid-template-columns: 1fr; } }
+    .win { border-radius: 16px; border: 1px solid; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .win-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding-bottom: 10px; border-bottom: 1px solid; }
+    .overlay-center { position: absolute; inset: 0; z-index: 10; display: flex; align-items: flex-start; justify-content: center; padding: 6px; overflow: auto; }
+    .overlay-right { position: absolute; top: 0; right: 0; z-index: 12; width: 100%; max-width: 370px; }
+    .overlay-lock { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(12px); padding: 24px; }
+    .hidden { display: none !important; }
+    .panel { border-radius: 24px; border: 1px solid; padding: 16px; box-shadow: 0 20px 44px rgba(0,0,0,0.5); }
+    .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .bento { grid-template-columns: 1fr; } }
+    .card { border-radius: 20px; border: 1px solid; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bottom-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 14px; }
+    @media (max-width: 860px) { .bottom-grid { grid-template-columns: 1fr; } }
+    .tokens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 600px) { .tokens-grid { grid-template-columns: repeat(2, 1fr); } }
+    input[type="range"] { width: 100%; accent-color: var(--md3-primary); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ctrl-card">
+      <div class="row">
+        <div>
+          <h1>Hyprland Material Design 3 — Offline 5-Theme Preview</h1>
+          <p class="sub">Zero external dependencies · Click themes, workspaces, Dashboard, Quick Settings, Fuzzel or Hyprlock</p>
+        </div>
+        <div id="view-bar" class="row-left"></div>
+      </div>
+      <div id="theme-bar" class="row-left" style="padding-top:10px;border-top:1px solid var(--border);"></div>
+    </div>
+
+    <div id="stage" class="stage">
+      <div id="wp-layer" class="wp-layer"></div>
+      <div class="session">
+        <div class="topbar">
+          <div class="row-left">
+            <div id="bar-ws" class="pill" style="padding:4px 8px;gap:5px;"></div>
+            <div id="bar-win" class="pill"></div>
+          </div>
+          <div class="row-left">
+            <button id="bar-clock" class="pill" style="cursor:pointer;"></button>
+            <button id="bar-kb" class="pill mono" style="cursor:pointer;font-weight:600;"></button>
+            <button id="bar-qs" class="pill" style="cursor:pointer;">Quick Settings</button>
+          </div>
+        </div>
+
+        <div class="grid-main">
+          <div id="win-kitty" class="win"></div>
+          <div id="win-gtk" class="win"></div>
+          <div id="ov-dashboard" class="overlay-center hidden"></div>
+          <div id="ov-qs" class="overlay-right hidden"></div>
+          <div id="ov-fuzzel" class="overlay-center hidden" style="align-items:center;background:rgba(0,0,0,0.4);"></div>
+        </div>
+      </div>
+      <div id="ov-lock" class="overlay-lock hidden"></div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="ctrl-card">
+        <div class="row"><strong style="font-size:13px;">5 MD3 Palettes (WCAG AA)</strong><span class="sub">Click to switch</span></div>
+        <div id="all-themes" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div class="ctrl-card">
+        <div class="row"><strong id="tok-title" style="font-size:13px;">Tokens</strong><span id="tok-file" class="sub mono"></span></div>
+        <div id="tok-grid" class="tokens-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEMES = {
+      graphite: { name:"graphite", label:"Graphite", desc:"Monochrome charcoal & platinum", swatch:"#E2E2E2", comp:[72,34,25,78],
+        c:{ lowest:"#0C0C0C", surface:"#111111", low:"#161616", container:"#1A1A1A", high:"#222222", highest:"#2B2B2B",
+            primary:"#E2E2E2", on_primary:"#141414", pcont:"#363636", on_pcont:"#F0F0F0", scont:"#2E2E2E", on_scont:"#E4E4E4",
+            on_surface:"#EAEAEA", on_var:"#B4B4B4", outline:"#8E8E8E", outv:"#3E3E3E" },
+        ansi:["#1C1C1C","#DF8E8A","#9CC9AC","#DFC793","#9EB8D8","#C2AFD6","#95C4C9","#CCCCCC","#666666","#F2B8B5","#B8E0C6","#EFE0B4","#BDD3EC","#D7C8E8","#B4DCE0","#F2F2F2"] },
+      amethyst: { name:"amethyst", label:"Amethyst", desc:"Muted plum-charcoal & lavender", swatch:"#D0BCFF", comp:[68,28,22,74],
+        c:{ lowest:"#0E0C12", surface:"#131118", low:"#1A1722", container:"#211D2A", high:"#2B2636", highest:"#363043",
+            primary:"#D0BCFF", on_primary:"#2F1D5C", pcont:"#483775", on_pcont:"#EADDFF", scont:"#3B344B", on_scont:"#E8DEF8",
+            on_surface:"#E7E1EE", on_var:"#C0B8CC", outline:"#928A9E", outv:"#474054" },
+        ansi:["#211D2A","#E69AA8","#A3D2B6","#E5CE9A","#A8BCEE","#D0BCFF","#9ED0D8","#CEC6DA","#6E667D","#F5B8C4","#BEE6CE","#F2E0B6","#C4D3FA","#EADDFF","#BDE4EA","#F3EFF8"] },
+      slate: { name:"slate", label:"Slate", desc:"Cool steel & glacier blue", swatch:"#A8C7FA", comp:[75,38,20,72],
+        c:{ lowest:"#0B0E12", surface:"#101418", low:"#161B21", container:"#1C222A", high:"#252C36", highest:"#2F3844",
+            primary:"#A8C7FA", on_primary:"#0B2E5E", pcont:"#244473", on_pcont:"#D6E3FF", scont:"#323D4E", on_scont:"#DAE2F3",
+            on_surface:"#E1E5EC", on_var:"#B4BDCB", outline:"#8791A0", outv:"#3E4754" },
+        ansi:["#1C222A","#E29598","#9BD0B2","#E2CA96","#A8C7FA","#C2B4E8","#A2D4DF","#C4CCD8","#636E7D","#F2B8B5","#B8E4CB","#F0DEB4","#C7DCFF","#DACFF5","#C2E9F2","#EFF3F9"] },
+      sage: { name:"sage", label:"Sage", desc:"Calm botanical forest & mint", swatch:"#A6D3B8", comp:[65,32,28,76],
+        c:{ lowest:"#0B0F0D", surface:"#101512", low:"#161C18", container:"#1C241F", high:"#252E28", highest:"#2F3A33",
+            primary:"#A6D3B8", on_primary:"#0E3521", pcont:"#264D38", on_pcont:"#C8EED6", scont:"#304237", on_scont:"#D6E7DC",
+            on_surface:"#E0E6E2", on_var:"#B3C0B7", outline:"#86948B", outv:"#3E4B43" },
+        ansi:["#1C241F","#DF9595","#A6D3B8","#DFC994","#9CBCD8","#C4B4D8","#A3CED0","#C2CEC6","#627067","#F2B8B5","#C2E8D1","#EFE0B4","#BDD6EC","#DACCEB","#C0E5E7","#EFF4F1"] },
+      mocha: { name:"mocha", label:"Mocha", desc:"Warm espresso & sand amber", swatch:"#E6C2A3", comp:[70,30,24,80],
+        c:{ lowest:"#100D0B", surface:"#161311", low:"#1E1A17", container:"#26211E", high:"#312B27", highest:"#3D3631",
+            primary:"#E6C2A3", on_primary:"#412A16", pcont:"#5B3F26", on_pcont:"#FFE0C4", scont:"#483A30", on_scont:"#F1E0D2",
+            on_surface:"#ECE4DE", on_var:"#C6B9AF", outline:"#978A80", outv:"#4D443D" },
+        ansi:["#26211E","#E29591","#AECBA6","#E6C2A3","#A6BED6","#D0B4CE","#A3C8C2","#D3C8BF","#746960","#F2B8B5","#C7E1C0","#F5DAC0","#C3D6EB","#E4CEE3","#C0DFDA","#F7F1EC"] }
+    };
+
+    const st = { theme:"graphite", view:"dashboard", ws:2, kb:"EN", wifi:true, bt:true, dnd:false, night:false, vol:72 };
+    const rgba = (hex, a) => { const h=hex.slice(1); return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`; };
+
+    function gauge(title, pct, sub, c) {
+      const r=26, circ=2*Math.PI*r, off=circ*(1-pct/100);
+      return `<div style="background:${c.low};border:1px solid ${c.outv};border-radius:14px;padding:10px;text-align:center;">
+        <svg width="62" height="62" viewBox="0 0 64 64" style="transform:rotate(-90deg);">
+          <circle cx="32" cy="32" r="${r}" fill="none" stroke="${c.highest}" stroke-width="5.5"/>
+          <circle cx="32" cy="32" r="${r}" fill="none" stroke="${c.primary}" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+        </svg>
+        <div class="mono" style="font-size:12px;font-weight:700;margin-top:-42px;margin-bottom:24px;">${pct}%</div>
+        <div style="font-size:12px;font-weight:600;">${title}</div>
+        <div class="mono" style="font-size:11px;color:${c.on_var};">${sub}</div>
+      </div>`;
+    }
+
+    function render() {
+      const th = THEMES[st.theme], c = th.c;
+      document.getElementById("stage").style.setProperty("--md3-primary", c.primary);
+      document.getElementById("stage").style.color = c.on_surface;
+
+      document.getElementById("theme-bar").innerHTML = Object.values(THEMES).map(t =>
+        `<button class="btn ${t.name===st.theme?"active":""}" data-theme="${t.name}"><span class="dot" style="background:${t.swatch}"></span>${t.label}</button>`
+      ).join("");
+
+      const views = [["desktop","Desktop + Kitty"],["dashboard","Dashboard (Super+G)"],["quicksettings","Quick Settings (Super+N)"],["fuzzel","Fuzzel (Super+D)"],["hyprlock","Hyprlock (Super+L)"]];
+      document.getElementById("view-bar").innerHTML = views.map(([id,lab]) =>
+        `<button class="btn ${id===st.view?"active":""}" data-view="${id}">${lab}</button>`
+      ).join("");
+
+      const [ax,ay,bx,by] = th.comp;
+      document.getElementById("wp-layer").innerHTML = `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c.lowest}"/><stop offset="55%" stop-color="${c.surface}"/><stop offset="100%" stop-color="${c.low}"/></linearGradient>
+          <radialGradient id="oa" cx="${ax}%" cy="${ay}%" r="52%"><stop offset="0%" stop-color="${c.pcont}" stop-opacity="0.62"/><stop offset="100%" stop-color="${c.surface}" stop-opacity="0"/></radialGradient>
+          <radialGradient id="ob" cx="${bx}%" cy="${by}%" r="48%"><stop offset="0%" stop-color="${c.scont}" stop-opacity="0.52"/><stop offset="100%" stop-color="${c.surface}" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#oa)"/><rect width="1280" height="720" fill="url(#ob)"/>
+        <g fill="none" stroke="${c.outv}" stroke-opacity="0.35" stroke-width="1.2">
+          <circle cx="${Math.round(ax*12.8)}" cy="${Math.round(ay*7.2)}" r="220"/>
+          <circle cx="${Math.round(bx*12.8)}" cy="${Math.round(by*7.2)}" r="260" stroke-opacity="0.22"/>
+        </g></svg>`;
+
+      const pillStyle = (act=false) => `background:${act?c.pcont:rgba(c.container,0.92)};border-color:${act?c.primary:c.outv};color:${act?c.on_pcont:c.on_surface};`;
+      const wsEl = document.getElementById("bar-ws");
+      wsEl.style.cssText = "padding:4px 8px;gap:5px;" + pillStyle();
+      wsEl.innerHTML = [1,2,3,4,5,6].map(id => `<button class="ws-pill mono" data-ws="${id}" style="width:${id===st.ws?38:24}px;background:${id===st.ws?c.primary:[1,2,3].includes(id)?c.highest:"transparent"};color:${id===st.ws?c.on_primary:c.on_var}">${id}</button>`).join("");
+
+      const winEl = document.getElementById("bar-win");
+      winEl.style.cssText = pillStyle();
+      winEl.innerHTML = `<span style="width:7px;height:7px;border-radius:999px;background:${c.primary};display:inline-block;"></span>kitty — hypr-md3-rice`;
+
+      const clk = document.getElementById("bar-clock");
+      clk.style.cssText = "cursor:pointer;" + pillStyle(st.view==="dashboard");
+      clk.innerHTML = `<span class="mono" style="font-weight:600;">Mon, 14 Dec · 13:58</span>`;
+
+      const kb = document.getElementById("bar-kb");
+      kb.style.cssText = "cursor:pointer;font-weight:600;" + pillStyle();
+      kb.textContent = st.kb;
+
+      const qsBtn = document.getElementById("bar-qs");
+      qsBtn.style.cssText = "cursor:pointer;" + pillStyle(st.view==="quicksettings");
+
+      const kitty = document.getElementById("win-kitty");
+      kitty.style.cssText = `background:${rgba(c.surface,0.94)};border-color:${rgba(c.primary,0.75)};`;
+      kitty.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="win-head" style="border-color:${c.outv};"><span class="mono">kitty — fastfetch + starship</span><span class="mono" style="background:${c.pcont};color:${c.on_pcont};padding:2px 9px;border-radius:999px;font-size:11px;">${th.label}</span></div>
+          <div class="mono" style="font-size:12px;line-height:1.7;">
+            <div><span style="background:${c.container};color:${c.primary};padding:2px 9px;border-radius:999px 0 0 999px;">EndeavourOS</span><span style="background:${c.pcont};color:${c.on_pcont};padding:2px 9px;border-radius:0 999px 999px 0;">~/hypr-md3-rice · main</span></div>
+            <div style="margin-top:6px;"><span style="color:${c.primary};font-weight:700;">❯</span> ./scripts/theme-switch.sh ${th.name}</div>
+            <div style="color:${th.ansi[2]};">✓ Synced AGS, Hyprland, Hyprlock, Fuzzel, GTK3/4, Qt5/6, Kitty, Foot, Starship</div>
+            <div style="color:${c.on_var};">✓ Wallpaper wallpapers/${th.name}.png applied via swww</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding-top:10px;border-top:1px solid ${c.outv};">
+          ${th.ansi.map(hex => `<div style="height:18px;border-radius:6px;background:${hex};border:1px solid ${c.outv};"></div>`).join("")}
+        </div>`;
+
+      const gtk = document.getElementById("win-gtk");
+      gtk.style.cssText = `background:${rgba(c.low,0.94)};border-color:${c.outv};`;
+      gtk.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="win-head" style="border-color:${c.outv};"><strong>GTK4 / adw-gtk3-dark &amp; Qt6ct</strong><span style="background:${c.scont};color:${c.on_scont};padding:2px 8px;border-radius:999px;font-size:11px;">synced</span></div>
+          <div style="background:${c.container};border:1px solid ${c.outv};border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+            <div><strong>Surface Container</strong><div style="color:${c.on_var};font-size:11px;">1px solid outline-variant</div></div>
+            <span style="background:${c.primary};color:${c.on_primary};padding:4px 12px;border-radius:999px;font-weight:600;">Primary</span>
+          </div>
+          <div style="background:${c.container};border:1px solid ${c.outv};border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+            <div><strong>Primary Container</strong><div style="color:${c.on_var};font-size:11px;">Tonal pill actions</div></div>
+            <span style="background:${c.pcont};color:${c.on_pcont};padding:4px 12px;border-radius:999px;font-weight:600;">Tonal</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:${c.on_var};display:flex;justify-content:space-between;"><span>Rounding: 16px · Border: 1px</span><span class="mono">WCAG AA ✓</span></div>`;
+
+      const ovDash = document.getElementById("ov-dashboard");
+      ovDash.classList.toggle("hidden", st.view!=="dashboard");
+      ovDash.innerHTML = `<div class="panel" style="width:100%;max-width:790px;background:${rgba(c.surface,0.95)};border-color:${c.outv};display:flex;flex-direction:column;gap:12px;">
+        <div class="row"><strong style="font-size:14px;">Desktop Dashboard · <span class="mono" style="color:${c.primary};">${th.label}</span></strong><button class="btn" data-view="desktop" style="border-color:${c.outv};color:${c.on_surface};">Close</button></div>
+        <div class="bento">
+          <div class="card" style="background:${c.container};border-color:${c.outv};">
+            <div class="row"><strong style="font-size:12px;">System Monitor</strong><span class="mono" style="font-size:11px;color:${c.on_var};">NVIDIA / AMD</span></div>
+            <div class="gauges">${gauge("CPU",34,"48°C",c)}${gauge("RAM",52,"8.3/16G",c)}${gauge("GPU",28,"44°C",c)}</div>
+            <div style="background:${c.low};border-radius:12px;padding:10px;font-size:11px;">
+              <div class="row"><span>Root Storage (/)</span><span class="mono">148 / 512 GB</span></div>
+              <div style="height:7px;border-radius:999px;background:${c.highest};margin-top:6px;overflow:hidden;"><div style="width:29%;height:100%;background:${c.primary};border-radius:999px;"></div></div>
+            </div>
+          </div>
+          <div class="card" style="background:${c.container};border-color:${c.outv};">
+            <div class="row">
+              <div><div class="mono" style="font-size:32px;font-weight:700;color:${c.primary};">13:58</div><div style="font-size:12px;color:${c.on_var};">Monday, 14 December</div></div>
+              <div style="background:${c.low};border:1px solid ${c.outv};border-radius:14px;padding:8px 12px;text-align:right;font-size:12px;"><div class="mono" style="font-size:18px;font-weight:700;">-2°C</div><div style="color:${c.on_var};font-size:11px;">Open-Meteo</div></div>
+            </div>
+            <div style="background:${c.low};border:1px solid ${c.outv};border-radius:14px;padding:10px;font-size:11px;">
+              <div style="font-weight:600;margin-bottom:6px;">Clipboard (cliphist) · 1-click copy</div>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <div style="background:${c.container};border:1px solid ${c.outv};border-radius:10px;padding:6px 10px;" class="mono">./scripts/theme-switch.sh ${th.name}</div>
+                <div style="background:${c.container};border:1px solid ${c.outv};border-radius:10px;padding:6px 10px;" class="mono">hyprctl monitors all</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+      const ovQs = document.getElementById("ov-qs");
+      ovQs.classList.toggle("hidden", st.view!=="quicksettings");
+      ovQs.innerHTML = `<div class="panel" style="background:${rgba(c.surface,0.96)};border-color:${c.outv};display:flex;flex-direction:column;gap:12px;">
+        <div class="row"><strong style="font-size:14px;">Quick Settings</strong><button class="btn" data-view="desktop" style="border-color:${c.outv};color:${c.on_surface};">✕</button></div>
+        <div class="card" style="background:${c.container};border-color:${c.outv};">
+          <div class="row"><strong style="font-size:12px;">Material Palette</strong><span class="mono" style="font-size:11px;color:${c.on_var};">${th.label}</span></div>
+          <div class="swatch-grid">${Object.values(THEMES).map(t => `<button data-theme="${t.name}" style="background:${t.name===st.theme?c.high:"transparent"};border:1px solid ${t.name===st.theme?c.primary:"transparent"};border-radius:12px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:${c.on_var};font-size:10px;"><span style="width:26px;height:26px;border-radius:999px;background:${t.swatch};display:flex;align-items:center;justify-content:center;color:#141414;font-weight:700;">${t.name===st.theme?"✓":""}</span>${t.label}</button>`).join("")}</div>
+        </div>
+        <div class="toggle-grid">
+          ${[["wifi","Wi-Fi",st.wifi],["bt","Bluetooth",st.bt],["dnd","Do Not Disturb",st.dnd],["night","Night Light",st.night]].map(([k,l,on])=>`<button data-tog="${k}" style="background:${on?c.primary:c.high};color:${on?c.on_primary:c.on_surface};border:1px solid ${on?c.primary:c.outv};border-radius:999px;padding:10px 14px;text-align:left;cursor:pointer;font-size:12px;font-weight:600;">${l}</button>`).join("")}
+        </div>
+        <div class="card" style="background:${c.container};border-color:${c.outv};font-size:12px;">
+          <div class="row"><span>Volume</span><span class="mono">${st.vol}%</span></div>
+          <input type="range" min="0" max="100" value="${st.vol}" oninput="st.vol=this.value;render();" />
+        </div>
+      </div>`;
+
+      const ovFz = document.getElementById("ov-fuzzel");
+      ovFz.classList.toggle("hidden", st.view!=="fuzzel");
+      ovFz.innerHTML = `<div class="panel" style="width:100%;max-width:420px;background:${rgba(c.container,0.97)};border-color:${c.outv};display:flex;flex-direction:column;gap:8px;">
+        <div style="border-bottom:1px solid ${c.outv};padding-bottom:8px;font-size:13px;"><span style="color:${c.primary};font-weight:600;margin-right:8px;">search</span><span style="color:${c.on_var};">Search applications...</span></div>
+        ${["Kitty Terminal","Helium Browser","AyuGram Desktop","Yazi File Manager","Spotify"].map((a,i)=>`<div style="padding:8px 12px;border-radius:12px;font-size:12px;background:${i===0?c.pcont:"transparent"};color:${i===0?c.on_pcont:c.on_surface};font-weight:${i===0?600:400};">${a}</div>`).join("")}
+      </div>`;
+
+      const ovLock = document.getElementById("ov-lock");
+      ovLock.classList.toggle("hidden", st.view!=="hyprlock");
+      ovLock.style.background = rgba(c.surface, 0.62);
+      ovLock.innerHTML = `<div style="text-align:center;width:100%;max-width:340px;">
+        <div class="mono" style="font-size:56px;font-weight:600;color:${c.on_surface};">13:58</div>
+        <div style="font-size:13px;color:${c.on_var};margin-bottom:20px;">Monday, 14 December</div>
+        <div class="panel" style="background:${rgba(c.container,0.9)};border-color:${c.outv};display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:15px;font-weight:500;">endeavouros</div>
+          <div style="background:${c.high};border:1px solid ${c.outv};border-radius:999px;padding:11px 16px;font-size:13px;">••••••••••</div>
+          <button data-view="desktop" style="background:${c.primary};color:${c.on_primary};border:none;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;">Unlock</button>
+        </div>
+      </div>`;
+
+      document.getElementById("all-themes").innerHTML = Object.values(THEMES).map(t => `<button data-theme="${t.name}" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:${t.c.surface};border:1px solid ${t.name===st.theme?t.c.primary:t.c.outv};color:${t.c.on_surface};cursor:pointer;text-align:left;">
+        <span style="display:flex;align-items:center;gap:10px;"><span class="dot" style="width:22px;height:22px;background:${t.swatch};"></span><span><strong style="font-size:12px;">${t.label}</strong><br><span style="font-size:11px;color:${t.c.on_var};">${t.desc}</span></span></span>
+        <span style="display:flex;gap:4px;">${[t.c.container,t.c.highest,t.c.pcont,t.c.primary].map(h=>`<span class="dot" style="background:${h};border-color:${t.c.outv};"></span>`).join("")}</span>
+      </button>`).join("");
+
+      document.getElementById("tok-title").textContent = `MD3 Tokens: ${th.label}`;
+      document.getElementById("tok-file").textContent = `themes/${th.name}/tokens.json`;
+      document.getElementById("tok-grid").innerHTML = Object.entries({
+        surface:c.surface, "surface-low":c.low, "surface-container":c.container, "surface-high":c.high,
+        "surface-highest":c.highest, primary:c.primary, "on-primary":c.on_primary, "primary-container":c.pcont,
+        "on-primary-container":c.on_pcont, "secondary-container":c.scont, "on-surface":c.on_surface, "outline-variant":c.outv
+      }).map(([k,v])=>`<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;border:1px solid var(--border);background:var(--bg);"><span style="width:22px;height:22px;border-radius:6px;background:${v};border:1px solid rgba(255,255,255,0.15);flex-shrink:0;"></span><div style="min-width:0;"><div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${k}</div><div class="mono" style="font-size:10px;color:var(--muted);">${v}</div></div></div>`).join("");
+    }
+
+    document.addEventListener("click", (e) => {
+      const tb = e.target.closest("[data-theme]"); if (tb) { st.theme = tb.dataset.theme; render(); return; }
+      const vb = e.target.closest("[data-view]"); if (vb) { st.view = vb.dataset.view; render(); return; }
+      const wb = e.target.closest("[data-ws]"); if (wb) { st.ws = Number(wb.dataset.ws); render(); return; }
+      const tg = e.target.closest("[data-tog]"); if (tg) { st[tg.dataset.tog] = !st[tg.dataset.tog]; render(); return; }
+    });
+    document.getElementById("bar-clock").onclick = () => { st.view = st.view==="dashboard"?"desktop":"dashboard"; render(); };
+    document.getElementById("bar-qs").onclick = () => { st.view = st.view==="quicksettings"?"desktop":"quicksettings"; render(); };
+    document.getElementById("bar-kb").onclick = () => { st.kb = st.kb==="EN"?"RU":"EN"; render(); };
+    render();
+  </script>
+</body>
+</html>

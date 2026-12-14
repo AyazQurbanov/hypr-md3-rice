@@ -1,0 +1,11 @@
+{
+  "name": "hypr-md3-ags",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Material Design 3 multi-theme desktop shell for Hyprland (AGS v2 / Astal GTK3)",
+  "type": "module",
+  "scripts": {
+    "start": "ags run --gtk3",
+    "build-css": "sass style/main.scss style/compiled.css --no-source-map"
+  }
+}

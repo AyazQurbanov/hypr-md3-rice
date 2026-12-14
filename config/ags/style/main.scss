@@ -1,0 +1,854 @@
+// ==============================================================================
+// Hyprland Material Design 3 — AGS / Astal GTK3 Master Stylesheet
+// All colors are sourced exclusively from active-theme.scss
+// ==============================================================================
+
+@import "active-theme";
+@import "tokens";
+
+* {
+  all: unset;
+  font-family: $font-sans;
+  font-size: 13px;
+  color: $on-surface;
+}
+
+window.Bar,
+window.Dashboard,
+window.QuickSettings,
+window.OSD,
+window.Notifications {
+  background-color: transparent;
+}
+
+// ------------------------------------------------------------------------------
+// Shared Typography & Icon Primitives
+// ------------------------------------------------------------------------------
+.mono {
+  font-family: $font-mono;
+}
+
+.ms-icon {
+  font-family: $font-icon;
+  font-size: 20px;
+  font-weight: 400;
+  color: $on-surface;
+
+  &.small {
+    font-size: 17px;
+  }
+
+  &.large {
+    font-size: 28px;
+  }
+
+  &.accent {
+    color: $primary;
+  }
+
+  &.muted {
+    color: $on-surface-variant;
+  }
+}
+
+.muted-text {
+  color: $on-surface-variant;
+}
+
+.small-text {
+  font-size: 11px;
+}
+
+.panel-heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.subcard-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.chip {
+  background-color: $surface-container-high;
+  color: $on-surface-variant;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-pill;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 500;
+
+  &.small-chip {
+    padding: 1px 8px;
+    font-size: 10px;
+  }
+}
+
+// ------------------------------------------------------------------------------
+// Shared MD3 Interactive Controls
+// ------------------------------------------------------------------------------
+.icon-ghost-btn {
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: $radius-pill;
+  padding: 2px;
+  transition: background-color $dur-fast $ease-emphasized;
+
+  &:hover {
+    background-color: rgba($on-surface-rgb, 0.08);
+  }
+
+  &:active {
+    background-color: rgba($on-surface-rgb, 0.14);
+  }
+}
+
+.md3-tonal-icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: $radius-pill;
+  background-color: $secondary-container;
+  border: 1px solid $outline-variant;
+  transition: background-color $dur-fast $ease-emphasized;
+
+  .ms-icon {
+    color: $on-secondary-container;
+  }
+
+  &.small {
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  &.danger {
+    background-color: $error-container;
+    .ms-icon {
+      color: $on-error-container;
+    }
+  }
+
+  &:hover {
+    background-color: $surface-container-highest;
+  }
+}
+
+.md3-filled-icon-btn {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: $radius-pill;
+  background-color: $primary;
+  transition: opacity $dur-fast $ease-emphasized;
+
+  .ms-icon {
+    color: $on-primary;
+    font-size: 24px;
+  }
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.md3-tonal-btn {
+  background-color: $secondary-container;
+  color: $on-secondary-container;
+  border-radius: $radius-pill;
+  padding: 6px 14px;
+  font-weight: 500;
+  transition: background-color $dur-fast $ease-emphasized;
+
+  &:hover {
+    background-color: $primary-container;
+    color: $on-primary-container;
+  }
+}
+
+.md3-chip-btn {
+  background-color: $surface-container-high;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-pill;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all $dur-fast $ease-emphasized;
+
+  &:hover {
+    background-color: $surface-container-highest;
+  }
+
+  &.active {
+    background-color: $primary-container;
+    border-color: $primary;
+
+    label,
+    .ms-icon {
+      color: $on-primary-container;
+    }
+  }
+}
+
+.text-btn {
+  padding: 2px 10px;
+  border-radius: $radius-pill;
+  transition: background-color $dur-fast $ease-emphasized;
+
+  label {
+    color: $primary;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  &:hover {
+    background-color: rgba($primary-rgb, 0.1);
+  }
+}
+
+// MD3 Slider (Pill Track + Primary Fill)
+.md3-slider {
+  trough {
+    min-height: 10px;
+    border-radius: $radius-pill;
+    background-color: $surface-container-highest;
+  }
+
+  highlight {
+    min-height: 10px;
+    border-radius: $radius-pill;
+    background-color: $primary;
+  }
+
+  slider {
+    min-width: 16px;
+    min-height: 16px;
+    margin: -3px 0;
+    border-radius: $radius-pill;
+    background-color: $primary;
+    border: 2px solid $surface-container;
+  }
+}
+
+// MD3 Linear Level Bar
+.md3-levelbar {
+  trough {
+    min-height: 8px;
+    border-radius: $radius-pill;
+    background-color: $surface-container-highest;
+  }
+
+  block.filled {
+    border-radius: $radius-pill;
+    background-color: $primary;
+  }
+
+  block.empty {
+    background-color: transparent;
+  }
+}
+
+// ------------------------------------------------------------------------------
+// 1. TOP STATUS BAR
+// ------------------------------------------------------------------------------
+.bar-container {
+  min-height: 40px;
+}
+
+.bar-pill {
+  background-color: rgba($surface-container-rgb, 0.92);
+  border: 1px solid $outline-variant;
+  border-radius: $radius-pill;
+  padding: 4px 12px;
+  min-height: 30px;
+  transition: background-color $dur-fast $ease-emphasized, border-color $dur-fast $ease-emphasized;
+
+  &:hover {
+    background-color: $surface-container-high;
+  }
+
+  &.active {
+    background-color: $primary-container;
+    border-color: $primary;
+
+    label,
+    .ms-icon {
+      color: $on-primary-container;
+    }
+  }
+}
+
+// Workspace Pill Indicators with Morphing Width Animation
+.workspaces {
+  padding: 4px 8px;
+}
+
+.ws-pill {
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: $radius-pill;
+  background-color: transparent;
+  transition: min-width $dur-morph $ease-emphasized, background-color $dur-med $ease-emphasized;
+
+  .ws-num {
+    font-family: $font-mono;
+    font-size: 11px;
+    font-weight: 600;
+    color: $outline;
+  }
+
+  &.occupied {
+    background-color: $surface-container-highest;
+
+    .ws-num {
+      color: $on-surface-variant;
+    }
+  }
+
+  &.active {
+    min-width: 44px;
+    background-color: $primary;
+
+    .ws-num {
+      color: $on-primary;
+    }
+  }
+
+  &:hover:not(.active) {
+    background-color: rgba($on-surface-rgb, 0.1);
+  }
+}
+
+.active-window {
+  padding: 4px 14px;
+
+  .window-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: $on-surface;
+  }
+}
+
+.clock-pill {
+  padding: 4px 16px;
+
+  .clock-text {
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+.mini-player {
+  padding: 4px 12px 4px 8px;
+
+  .mini-play-btn {
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: $radius-pill;
+    background-color: $primary-container;
+
+    .ms-icon {
+      color: $on-primary-container;
+    }
+  }
+
+  .mini-track-label {
+    font-size: 12px;
+    color: $on-surface-variant;
+  }
+}
+
+.kb-pill {
+  padding: 4px 12px;
+
+  .kb-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: $primary;
+  }
+}
+
+.systray {
+  padding: 4px 10px;
+
+  .tray-item {
+    padding: 2px 4px;
+    border-radius: $radius-pill;
+
+    &:hover {
+      background-color: rgba($on-surface-rgb, 0.08);
+    }
+  }
+}
+
+.qs-trigger {
+  padding: 4px 14px;
+}
+
+// ------------------------------------------------------------------------------
+// 2. DESKTOP DASHBOARD (Overlay or Pinned Desktop Layer)
+// ------------------------------------------------------------------------------
+.dashboard-shell {
+  min-width: 820px;
+  background-color: rgba($surface-rgb, 0.94);
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card-lg;
+  padding: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.dashboard-header {
+  padding: 2px 4px 4px 4px;
+}
+
+.md3-card {
+  background-color: $surface-container;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card;
+  padding: 16px;
+}
+
+// System Monitor Circular Gauges
+.gauge-tile {
+  background-color: $surface-container-low;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card-sm;
+  padding: 12px 8px;
+}
+
+.md3-ring {
+  min-width: 78px;
+  min-height: 78px;
+  font-size: 7px; // stroke thickness in Astal CircularProgress
+  background-color: $surface-container-highest;
+  color: $primary;
+}
+
+.gauge-pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: $on-surface;
+}
+
+.gauge-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.gauge-sub {
+  font-size: 11px;
+  color: $on-surface-variant;
+}
+
+.linear-metric {
+  background-color: $surface-container-low;
+  border-radius: $radius-control;
+  padding: 10px 12px;
+
+  .metric-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: $on-surface-variant;
+  }
+
+  .metric-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: $on-surface;
+  }
+}
+
+// Media Player Card
+.album-art {
+  min-width: 74px;
+  min-height: 74px;
+  border-radius: $radius-card-sm;
+  background-color: $surface-container-high;
+  border: 1px solid $outline-variant;
+  background-size: cover;
+  background-position: center;
+}
+
+.media-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.media-artist {
+  font-size: 12px;
+  color: $on-surface-variant;
+}
+
+.empty-state {
+  padding: 20px 10px;
+}
+
+// Clock, Weather & Calendar Card
+.display-clock {
+  font-size: 42px;
+  font-weight: 700;
+  color: $primary;
+  letter-spacing: -1px;
+}
+
+.clock-seconds {
+  font-size: 16px;
+  font-weight: 600;
+  color: $on-surface-variant;
+  margin-bottom: 6px;
+}
+
+.clock-date {
+  font-size: 13px;
+  font-weight: 500;
+  color: $on-surface-variant;
+}
+
+.weather-pill {
+  background-color: $surface-container-low;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card-sm;
+  padding: 10px 14px;
+}
+
+.weather-temp {
+  font-size: 22px;
+  font-weight: 700;
+  color: $on-surface;
+}
+
+.weather-cond {
+  font-size: 12px;
+  font-weight: 500;
+  color: $on-surface;
+}
+
+.weather-meta {
+  font-size: 10px;
+  color: $on-surface-variant;
+}
+
+.calendar-box {
+  background-color: $surface-container-low;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card-sm;
+  padding: 12px;
+}
+
+.cal-month {
+  font-size: 13px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.cal-wd {
+  font-size: 11px;
+  font-weight: 600;
+  color: $outline;
+  padding: 2px 0;
+}
+
+.cal-day {
+  min-width: 28px;
+  min-height: 26px;
+  border-radius: $radius-pill;
+  font-size: 12px;
+  color: $on-surface-variant;
+
+  &.today {
+    background-color: $primary;
+    color: $on-primary;
+    font-weight: 700;
+  }
+}
+
+// Clipboard & Quick Notes Card
+.segmented-control {
+  background-color: $surface-container-low;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-pill;
+  padding: 3px;
+}
+
+.seg-btn {
+  border-radius: $radius-pill;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color $dur-fast $ease-emphasized;
+
+  label,
+  .ms-icon {
+    color: $on-surface-variant;
+  }
+
+  &.active {
+    background-color: $primary-container;
+
+    label,
+    .ms-icon {
+      color: $on-primary-container;
+      font-weight: 600;
+    }
+  }
+}
+
+.clip-row {
+  background-color: $surface-container-low;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-control;
+  padding: 4px 6px 4px 10px;
+  transition: background-color $dur-fast $ease-emphasized;
+
+  &:hover {
+    background-color: $surface-container-high;
+  }
+}
+
+.clip-copy-btn {
+  padding: 4px 0;
+}
+
+.clip-preview {
+  font-size: 12px;
+  color: $on-surface;
+}
+
+.md3-entry {
+  background-color: $surface-container-low;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-pill;
+  padding: 7px 14px;
+  color: $on-surface;
+  caret-color: $primary;
+
+  &:focus {
+    border-color: $primary;
+  }
+}
+
+// ------------------------------------------------------------------------------
+// 3. QUICK SETTINGS (CONTROL CENTER)
+// ------------------------------------------------------------------------------
+.qs-shell {
+  min-width: 386px;
+  background-color: rgba($surface-rgb, 0.95);
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card-lg;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.md3-subcard {
+  background-color: $surface-container;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card;
+  padding: 12px 14px;
+}
+
+// 5-Swatch Interactive MD3 Theme Picker
+.swatch-btn {
+  padding: 6px 4px;
+  border-radius: $radius-control;
+  border: 1px solid transparent;
+  transition: all $dur-fast $ease-emphasized;
+
+  &:hover {
+    background-color: rgba($on-surface-rgb, 0.06);
+  }
+
+  &.active {
+    background-color: $surface-container-high;
+    border-color: $primary;
+  }
+}
+
+.swatch-dot {
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: $radius-pill;
+  border: 2px solid $surface-container-lowest;
+  box-shadow: 0 0 0 1px $outline-variant;
+}
+
+.swatch-check {
+  font-size: 16px;
+  font-weight: 700;
+  color: $surface-container-lowest;
+}
+
+.swatch-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: $on-surface-variant;
+}
+
+// MD3 Pill Quick Toggles
+.qs-pill {
+  background-color: $surface-container-high;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-pill;
+  padding: 10px 14px;
+  min-height: 44px;
+  transition: all $dur-fast $ease-emphasized;
+
+  .ms-icon {
+    color: $on-surface-variant;
+  }
+
+  .qs-pill-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: $on-surface;
+  }
+
+  .qs-pill-sub {
+    font-size: 11px;
+    color: $on-surface-variant;
+  }
+
+  &:hover {
+    background-color: $surface-container-highest;
+  }
+
+  &.active {
+    background-color: $primary;
+    border-color: $primary;
+
+    .ms-icon,
+    .qs-pill-title {
+      color: $on-primary;
+    }
+
+    .qs-pill-sub {
+      color: $on-primary;
+      opacity: 0.85;
+    }
+  }
+}
+
+.slider-val {
+  min-width: 34px;
+  color: $on-surface-variant;
+}
+
+.sink-list {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid $outline-variant;
+}
+
+.sink-item {
+  border-radius: $radius-pill;
+  padding: 6px 10px;
+  transition: background-color $dur-fast $ease-emphasized;
+
+  label,
+  .ms-icon {
+    font-size: 12px;
+    color: $on-surface-variant;
+  }
+
+  &:hover {
+    background-color: rgba($on-surface-rgb, 0.06);
+  }
+
+  &.active {
+    background-color: $primary-container;
+
+    label,
+    .ms-icon {
+      color: $on-primary-container;
+      font-weight: 600;
+    }
+  }
+}
+
+// Notification Center List inside Quick Settings
+.notif-scroll {
+  min-height: 84px;
+  max-height: 220px;
+}
+
+.notif-center-item {
+  background-color: $surface-container-low;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card-sm;
+  padding: 10px 12px;
+}
+
+.empty-notif {
+  padding: 16px 6px;
+  font-size: 12px;
+}
+
+// ------------------------------------------------------------------------------
+// 4. FLOATING NOTIFICATION POPUPS
+// ------------------------------------------------------------------------------
+.notif-popup {
+  min-width: 330px;
+  max-width: 360px;
+  background-color: rgba($surface-container-rgb, 0.96);
+  border: 1px solid $outline-variant;
+  border-radius: $radius-card;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  &.critical {
+    border-color: $error;
+    background-color: $error-container;
+
+    .notif-app,
+    .notif-summary,
+    .notif-body {
+      color: $on-error-container;
+    }
+  }
+}
+
+.notif-app {
+  font-size: 11px;
+  font-weight: 600;
+  color: $primary;
+}
+
+.notif-summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.notif-body {
+  font-size: 12px;
+  color: $on-surface-variant;
+}
+
+// ------------------------------------------------------------------------------
+// 5. ON-SCREEN DISPLAY (OSD)
+// ------------------------------------------------------------------------------
+.osd-pill {
+  min-width: 240px;
+  background-color: rgba($surface-container-rgb, 0.95);
+  border: 1px solid $outline-variant;
+  border-radius: $radius-pill;
+  padding: 12px 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+.osd-bar {
+  min-width: 130px;
+}
+
+.osd-label {
+  min-width: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  color: $on-surface;
+}

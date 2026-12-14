@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 384" width="1280" height="384">
+  <rect width="1280" height="384" rx="24" fill="#0C0C0E"/>
+  <text x="32" y="42" fill="#EAEAEA" font-family="sans-serif" font-size="20" font-weight="700">Hyprland Material Design 3 — 5 Switchable Dark Palettes</text>
+  <text x="32" y="64" fill="#A0A4AE" font-family="sans-serif" font-size="12.5">WCAG 2.1 AA Audited · Instant live sync across Hyprland, AGS/Astal, Fuzzel, Hyprlock, GTK3/4, Qt5/6, Kitty, Foot &amp; Starship</text>
+  
+    <g>
+      <rect x="24" y="84" width="232" height="274" rx="22" fill="#111111" stroke="#3E3E3E" stroke-width="1.2"/>
+      <!-- Mini wallpaper gradient card -->
+      <rect x="38" y="98" width="204" height="92" rx="14" fill="#161616" stroke="#3E3E3E" stroke-width="1"/>
+      <circle cx="188" cy="134" r="38" fill="#363636" fill-opacity="0.65"/>
+      <circle cx="100" cy="160" r="30" fill="#2E2E2E" fill-opacity="0.55"/>
+      <!-- Mini bar inside card -->
+      <rect x="48" y="108" width="184" height="16" rx="8" fill="#1A1A1A" stroke="#3E3E3E" stroke-width="0.8"/>
+      <rect x="56" y="112" width="22" height="8" rx="4" fill="#E2E2E2"/>
+      <rect x="180" y="112" width="44" height="8" rx="4" fill="#363636"/>
+      <!-- Theme Title & Swatch -->
+      <circle cx="54" cy="218" r="12" fill="#E2E2E2" stroke="#0C0C0C" stroke-width="2"/>
+      <text x="74" y="222" fill="#EAEAEA" font-family="sans-serif" font-size="15" font-weight="700">Graphite</text>
+      <!-- Token chips -->
+      <rect x="38" y="242" width="204" height="32" rx="16" fill="#E2E2E2"/>
+      <text x="140" y="262" text-anchor="middle" fill="#141414" font-family="monospace" font-size="11" font-weight="700">primary #E2E2E2</text>
+      <rect x="38" y="282" width="204" height="28" rx="14" fill="#363636"/>
+      <text x="140" y="300" text-anchor="middle" fill="#F0F0F0" font-family="monospace" font-size="10.5">container #363636</text>
+      <!-- Surface strip -->
+      <rect x="38" y="320" width="46" height="22" rx="6" fill="#0C0C0C" stroke="#3E3E3E" stroke-width="0.8"/>
+      <rect x="90" y="320" width="46" height="22" rx="6" fill="#1A1A1A" stroke="#3E3E3E" stroke-width="0.8"/>
+      <rect x="142" y="320" width="46" height="22" rx="6" fill="#222222" stroke="#3E3E3E" stroke-width="0.8"/>
+      <rect x="194" y="320" width="48" height="22" rx="6" fill="#2B2B2B" stroke="#3E3E3E" stroke-width="0.8"/>
+    </g>
+    <g>
+      <rect x="272" y="84" width="232" height="274" rx="22" fill="#131118" stroke="#474054" stroke-width="1.2"/>
+      <!-- Mini wallpaper gradient card -->
+      <rect x="286" y="98" width="204" height="92" rx="14" fill="#1A1722" stroke="#474054" stroke-width="1"/>
+      <circle cx="436" cy="134" r="38" fill="#483775" fill-opacity="0.65"/>
+      <circle cx="348" cy="160" r="30" fill="#3B344B" fill-opacity="0.55"/>
+      <!-- Mini bar inside card -->
+      <rect x="296" y="108" width="184" height="16" rx="8" fill="#211D2A" stroke="#474054" stroke-width="0.8"/>
+      <rect x="304" y="112" width="22" height="8" rx="4" fill="#D0BCFF"/>
+      <rect x="428" y="112" width="44" height="8" rx="4" fill="#483775"/>
+      <!-- Theme Title & Swatch -->
+      <circle cx="302" cy="218" r="12" fill="#D0BCFF" stroke="#0E0C12" stroke-width="2"/>
+      <text x="322" y="222" fill="#E7E1EE" font-family="sans-serif" font-size="15" font-weight="700">Amethyst</text>
+      <!-- Token chips -->
+      <rect x="286" y="242" width="204" height="32" rx="16" fill="#D0BCFF"/>
+      <text x="388" y="262" text-anchor="middle" fill="#2F1D5C" font-family="monospace" font-size="11" font-weight="700">primary #D0BCFF</text>
+      <rect x="286" y="282" width="204" height="28" rx="14" fill="#483775"/>
+      <text x="388" y="300" text-anchor="middle" fill="#EADDFF" font-family="monospace" font-size="10.5">container #483775</text>
+      <!-- Surface strip -->
+      <rect x="286" y="320" width="46" height="22" rx="6" fill="#0E0C12" stroke="#474054" stroke-width="0.8"/>
+      <rect x="338" y="320" width="46" height="22" rx="6" fill="#211D2A" stroke="#474054" stroke-width="0.8"/>
+      <rect x="390" y="320" width="46" height="22" rx="6" fill="#2B2636" stroke="#474054" stroke-width="0.8"/>
+      <rect x="442" y="320" width="48" height="22" rx="6" fill="#363043" stroke="#474054" stroke-width="0.8"/>
+    </g>
+    <g>
+      <rect x="520" y="84" width="232" height="274" rx="22" fill="#101418" stroke="#3E4754" stroke-width="1.2"/>
+      <!-- Mini wallpaper gradient card -->
+      <rect x="534" y="98" width="204" height="92" rx="14" fill="#161B21" stroke="#3E4754" stroke-width="1"/>
+      <circle cx="684" cy="134" r="38" fill="#244473" fill-opacity="0.65"/>
+      <circle cx="596" cy="160" r="30" fill="#323D4E" fill-opacity="0.55"/>
+      <!-- Mini bar inside card -->
+      <rect x="544" y="108" width="184" height="16" rx="8" fill="#1C222A" stroke="#3E4754" stroke-width="0.8"/>
+      <rect x="552" y="112" width="22" height="8" rx="4" fill="#A8C7FA"/>
+      <rect x="676" y="112" width="44" height="8" rx="4" fill="#244473"/>
+      <!-- Theme Title & Swatch -->
+      <circle cx="550" cy="218" r="12" fill="#A8C7FA" stroke="#0B0E12" stroke-width="2"/>
+      <text x="570" y="222" fill="#E1E5EC" font-family="sans-serif" font-size="15" font-weight="700">Slate</text>
+      <!-- Token chips -->
+      <rect x="534" y="242" width="204" height="32" rx="16" fill="#A8C7FA"/>
+      <text x="636" y="262" text-anchor="middle" fill="#0B2E5E" font-family="monospace" font-size="11" font-weight="700">primary #A8C7FA</text>
+      <rect x="534" y="282" width="204" height="28" rx="14" fill="#244473"/>
+      <text x="636" y="300" text-anchor="middle" fill="#D6E3FF" font-family="monospace" font-size="10.5">container #244473</text>
+      <!-- Surface strip -->
+      <rect x="534" y="320" width="46" height="22" rx="6" fill="#0B0E12" stroke="#3E4754" stroke-width="0.8"/>
+      <rect x="586" y="320" width="46" height="22" rx="6" fill="#1C222A" stroke="#3E4754" stroke-width="0.8"/>
+      <rect x="638" y="320" width="46" height="22" rx="6" fill="#252C36" stroke="#3E4754" stroke-width="0.8"/>
+      <rect x="690" y="320" width="48" height="22" rx="6" fill="#2F3844" stroke="#3E4754" stroke-width="0.8"/>
+    </g>
+    <g>
+      <rect x="768" y="84" width="232" height="274" rx="22" fill="#101512" stroke="#3E4B43" stroke-width="1.2"/>
+      <!-- Mini wallpaper gradient card -->
+      <rect x="782" y="98" width="204" height="92" rx="14" fill="#161C18" stroke="#3E4B43" stroke-width="1"/>
+      <circle cx="932" cy="134" r="38" fill="#264D38" fill-opacity="0.65"/>
+      <circle cx="844" cy="160" r="30" fill="#304237" fill-opacity="0.55"/>
+      <!-- Mini bar inside card -->
+      <rect x="792" y="108" width="184" height="16" rx="8" fill="#1C241F" stroke="#3E4B43" stroke-width="0.8"/>
+      <rect x="800" y="112" width="22" height="8" rx="4" fill="#A6D3B8"/>
+      <rect x="924" y="112" width="44" height="8" rx="4" fill="#264D38"/>
+      <!-- Theme Title & Swatch -->
+      <circle cx="798" cy="218" r="12" fill="#A6D3B8" stroke="#0B0F0D" stroke-width="2"/>
+      <text x="818" y="222" fill="#E0E6E2" font-family="sans-serif" font-size="15" font-weight="700">Sage</text>
+      <!-- Token chips -->
+      <rect x="782" y="242" width="204" height="32" rx="16" fill="#A6D3B8"/>
+      <text x="884" y="262" text-anchor="middle" fill="#0E3521" font-family="monospace" font-size="11" font-weight="700">primary #A6D3B8</text>
+      <rect x="782" y="282" width="204" height="28" rx="14" fill="#264D38"/>
+      <text x="884" y="300" text-anchor="middle" fill="#C8EED6" font-family="monospace" font-size="10.5">container #264D38</text>
+      <!-- Surface strip -->
+      <rect x="782" y="320" width="46" height="22" rx="6" fill="#0B0F0D" stroke="#3E4B43" stroke-width="0.8"/>
+      <rect x="834" y="320" width="46" height="22" rx="6" fill="#1C241F" stroke="#3E4B43" stroke-width="0.8"/>
+      <rect x="886" y="320" width="46" height="22" rx="6" fill="#252E28" stroke="#3E4B43" stroke-width="0.8"/>
+      <rect x="938" y="320" width="48" height="22" rx="6" fill="#2F3A33" stroke="#3E4B43" stroke-width="0.8"/>
+    </g>
+    <g>
+      <rect x="1016" y="84" width="232" height="274" rx="22" fill="#161311" stroke="#4D443D" stroke-width="1.2"/>
+      <!-- Mini wallpaper gradient card -->
+      <rect x="1030" y="98" width="204" height="92" rx="14" fill="#1E1A17" stroke="#4D443D" stroke-width="1"/>
+      <circle cx="1180" cy="134" r="38" fill="#5B3F26" fill-opacity="0.65"/>
+      <circle cx="1092" cy="160" r="30" fill="#483A30" fill-opacity="0.55"/>
+      <!-- Mini bar inside card -->
+      <rect x="1040" y="108" width="184" height="16" rx="8" fill="#26211E" stroke="#4D443D" stroke-width="0.8"/>
+      <rect x="1048" y="112" width="22" height="8" rx="4" fill="#E6C2A3"/>
+      <rect x="1172" y="112" width="44" height="8" rx="4" fill="#5B3F26"/>
+      <!-- Theme Title & Swatch -->
+      <circle cx="1046" cy="218" r="12" fill="#E6C2A3" stroke="#100D0B" stroke-width="2"/>
+      <text x="1066" y="222" fill="#ECE4DE" font-family="sans-serif" font-size="15" font-weight="700">Mocha</text>
+      <!-- Token chips -->
+      <rect x="1030" y="242" width="204" height="32" rx="16" fill="#E6C2A3"/>
+      <text x="1132" y="262" text-anchor="middle" fill="#412A16" font-family="monospace" font-size="11" font-weight="700">primary #E6C2A3</text>
+      <rect x="1030" y="282" width="204" height="28" rx="14" fill="#5B3F26"/>
+      <text x="1132" y="300" text-anchor="middle" fill="#FFE0C4" font-family="monospace" font-size="10.5">container #5B3F26</text>
+      <!-- Surface strip -->
+      <rect x="1030" y="320" width="46" height="22" rx="6" fill="#100D0B" stroke="#4D443D" stroke-width="0.8"/>
+      <rect x="1082" y="320" width="46" height="22" rx="6" fill="#26211E" stroke="#4D443D" stroke-width="0.8"/>
+      <rect x="1134" y="320" width="46" height="22" rx="6" fill="#312B27" stroke="#4D443D" stroke-width="0.8"/>
+      <rect x="1186" y="320" width="48" height="22" rx="6" fill="#3D3631" stroke="#4D443D" stroke-width="0.8"/>
+    </g>
+</svg>

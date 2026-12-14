@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#100D0B"/>
+      <stop offset="55%" stop-color="#161311"/>
+      <stop offset="100%" stop-color="#1E1A17"/>
+    </linearGradient>
+    <radialGradient id="oa" cx="70%" cy="30%" r="52%">
+      <stop offset="0%" stop-color="#5B3F26" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#161311" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ob" cx="24%" cy="80%" r="48%">
+      <stop offset="0%" stop-color="#483A30" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#161311" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clipWin"><rect x="0" y="0" width="1280" height="720" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#clipWin)">
+    <!-- Wallpaper -->
+    <rect width="1280" height="720" fill="url(#bg)"/>
+    <rect width="1280" height="720" fill="url(#oa)"/>
+    <rect width="1280" height="720" fill="url(#ob)"/>
+    <g fill="none" stroke="#4D443D" stroke-opacity="0.35" stroke-width="1.2">
+      <circle cx="896" cy="216" r="220"/>
+      <circle cx="896" cy="216" r="340" stroke-opacity="0.18"/>
+      <circle cx="307" cy="576" r="260" stroke-opacity="0.22"/>
+    </g>
+
+    <!-- 1. TOP BAR (AGS Bar.tsx) -->
+    <!-- Left: Workspaces + Active Window -->
+    <rect x="20" y="14" width="212" height="36" rx="18" fill="#26211E" fill-opacity="0.93" stroke="#4D443D" stroke-width="1"/>
+    
+        <rect x="30" y="20" width="24" height="24" rx="12" fill="#3D3631"/>
+        <text x="42.0" y="36" text-anchor="middle" fill="#C6B9AF" font-family="monospace" font-size="11" font-weight="700">1</text>
+        <rect x="60" y="20" width="40" height="24" rx="12" fill="#E6C2A3"/>
+        <text x="80.0" y="36" text-anchor="middle" fill="#412A16" font-family="monospace" font-size="11" font-weight="700">2</text>
+        <rect x="106" y="20" width="24" height="24" rx="12" fill="#3D3631"/>
+        <text x="118.0" y="36" text-anchor="middle" fill="#C6B9AF" font-family="monospace" font-size="11" font-weight="700">3</text>
+        <rect x="136" y="20" width="24" height="24" rx="12" fill="none"/>
+        <text x="148.0" y="36" text-anchor="middle" fill="#978A80" font-family="monospace" font-size="11" font-weight="700">4</text>
+        <rect x="166" y="20" width="24" height="24" rx="12" fill="none"/>
+        <text x="178.0" y="36" text-anchor="middle" fill="#978A80" font-family="monospace" font-size="11" font-weight="700">5</text>
+        <rect x="196" y="20" width="24" height="24" rx="12" fill="none"/>
+        <text x="208.0" y="36" text-anchor="middle" fill="#978A80" font-family="monospace" font-size="11" font-weight="700">6</text>
+    <rect x="242" y="14" width="210" height="36" rx="18" fill="#26211E" fill-opacity="0.93" stroke="#4D443D" stroke-width="1"/>
+    <circle cx="260" cy="32" r="4" fill="#E6C2A3"/>
+    <text x="274" y="36" fill="#ECE4DE" font-family="sans-serif" font-size="12" font-weight="500">kitty — hypr-md3-rice</text>
+
+    <!-- Center: Clock Pill -->
+    <rect x="530" y="14" width="220" height="36" rx="18" fill="#5B3F26" stroke="#E6C2A3" stroke-width="1"/>
+    <text x="640" y="36" text-anchor="middle" fill="#FFE0C4" font-family="monospace" font-size="12" font-weight="700">Mon, 14 Dec · 13:58</text>
+
+    <!-- Right: Keyboard + Quick Settings -->
+    <rect x="1044" y="14" width="64" height="36" rx="18" fill="#26211E" fill-opacity="0.93" stroke="#4D443D" stroke-width="1"/>
+    <text x="1076" y="36" text-anchor="middle" fill="#E6C2A3" font-family="monospace" font-size="12" font-weight="700">EN</text>
+    <rect x="1118" y="14" width="142" height="36" rx="18" fill="#5B3F26" stroke="#E6C2A3" stroke-width="1"/>
+    <text x="1189" y="36" text-anchor="middle" fill="#FFE0C4" font-family="sans-serif" font-size="12" font-weight="600">Quick Settings</text>
+
+    <!-- 2. LEFT WINDOW: Kitty Terminal + Starship MD3 Prompt -->
+    <rect x="20" y="66" width="430" height="634" rx="20" fill="#161311" fill-opacity="0.94" stroke="#E6C2A3" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="46" y="100" fill="#ECE4DE" font-family="monospace" font-size="12" font-weight="600">kitty — fastfetch + starship</text>
+    <rect x="342" y="84" width="84" height="22" rx="11" fill="#5B3F26"/>
+    <text x="384" y="99" text-anchor="middle" fill="#FFE0C4" font-family="monospace" font-size="11" font-weight="600">Mocha</text>
+    <line x1="42" y1="118" x2="428" y2="118" stroke="#4D443D" stroke-width="1"/>
+
+    <!-- Starship Pills -->
+    <rect x="46" y="138" width="106" height="24" rx="12" fill="#26211E"/>
+    <text x="99" y="154" text-anchor="middle" fill="#E6C2A3" font-family="monospace" font-size="11" font-weight="700">EndeavourOS</text>
+    <rect x="158" y="138" width="150" height="24" rx="12" fill="#5B3F26"/>
+    <text x="233" y="154" text-anchor="middle" fill="#FFE0C4" font-family="monospace" font-size="11" font-weight="600">~/hypr-md3-rice</text>
+
+    <text x="46" y="192" fill="#E6C2A3" font-family="monospace" font-size="12" font-weight="700">❯</text>
+    <text x="64" y="192" fill="#ECE4DE" font-family="monospace" font-size="12">./scripts/theme-switch.sh mocha</text>
+    <text x="46" y="220" fill="#AECBA6" font-family="monospace" font-size="11.5">✓ AGS / Astal CSS hot-reloaded</text>
+    <text x="46" y="242" fill="#AECBA6" font-family="monospace" font-size="11.5">✓ Hyprland &amp; Hyprlock synced</text>
+    <text x="46" y="264" fill="#AECBA6" font-family="monospace" font-size="11.5">✓ GTK3/4, Qt5/6, Fuzzel updated</text>
+    <text x="46" y="286" fill="#A6BED6" font-family="monospace" font-size="11.5">✓ swww wallpaper: mocha.png</text>
+
+    <!-- Fastfetch System Summary Card inside Kitty -->
+    <rect x="46" y="316" width="378" height="246" rx="16" fill="#26211E" stroke="#4D443D" stroke-width="1"/>
+    <text x="66" y="348" fill="#E6C2A3" font-family="monospace" font-size="13" font-weight="700">MD3 · Material Design 3 Dark</text>
+    <text x="66" y="378" fill="#C6B9AF" font-family="monospace" font-size="11.5">OS      </text><text x="132" y="378" fill="#ECE4DE" font-family="monospace" font-size="11.5">EndeavourOS (Arch Linux)</text>
+    <text x="66" y="402" fill="#C6B9AF" font-family="monospace" font-size="11.5">WM      </text><text x="132" y="402" fill="#ECE4DE" font-family="monospace" font-size="11.5">Hyprland (MD3 Motion)</text>
+    <text x="66" y="426" fill="#C6B9AF" font-family="monospace" font-size="11.5">Shell   </text><text x="132" y="426" fill="#ECE4DE" font-family="monospace" font-size="11.5">AGS v2 / Astal GTK3</text>
+    <text x="66" y="450" fill="#C6B9AF" font-family="monospace" font-size="11.5">Theme   </text><text x="132" y="450" fill="#E6C2A3" font-family="monospace" font-size="11.5" font-weight="700">Mocha (#E6C2A3)</text>
+    <text x="66" y="474" fill="#C6B9AF" font-family="monospace" font-size="11.5">Surface </text><text x="132" y="474" fill="#ECE4DE" font-family="monospace" font-size="11.5">#161311 → #26211E</text>
+    <text x="66" y="498" fill="#C6B9AF" font-family="monospace" font-size="11.5">Fonts   </text><text x="132" y="498" fill="#ECE4DE" font-family="monospace" font-size="11.5">Inter / JetBrainsMono NF</text>
+    <text x="66" y="522" fill="#C6B9AF" font-family="monospace" font-size="11.5">WCAG AA </text><text x="132" y="522" fill="#AECBA6" font-family="monospace" font-size="11.5" font-weight="700">PASS (0 failures)</text>
+
+    <text x="46" y="590" fill="#C6B9AF" font-family="sans-serif" font-size="11">Terminal 16-Color ANSI Palette</text>
+    <rect x="46" y="602" width="40" height="18" rx="6" fill="#26211E" stroke="#4D443D" stroke-width="0.8"/><rect x="94" y="602" width="40" height="18" rx="6" fill="#E29591" stroke="#4D443D" stroke-width="0.8"/><rect x="142" y="602" width="40" height="18" rx="6" fill="#AECBA6" stroke="#4D443D" stroke-width="0.8"/><rect x="190" y="602" width="40" height="18" rx="6" fill="#E6C2A3" stroke="#4D443D" stroke-width="0.8"/><rect x="238" y="602" width="40" height="18" rx="6" fill="#A6BED6" stroke="#4D443D" stroke-width="0.8"/><rect x="286" y="602" width="40" height="18" rx="6" fill="#D0B4CE" stroke="#4D443D" stroke-width="0.8"/><rect x="334" y="602" width="40" height="18" rx="6" fill="#A3C8C2" stroke="#4D443D" stroke-width="0.8"/><rect x="382" y="602" width="40" height="18" rx="6" fill="#D3C8BF" stroke="#4D443D" stroke-width="0.8"/><rect x="46" y="628" width="40" height="18" rx="6" fill="#746960" stroke="#4D443D" stroke-width="0.8"/><rect x="94" y="628" width="40" height="18" rx="6" fill="#F2B8B5" stroke="#4D443D" stroke-width="0.8"/><rect x="142" y="628" width="40" height="18" rx="6" fill="#C7E1C0" stroke="#4D443D" stroke-width="0.8"/><rect x="190" y="628" width="40" height="18" rx="6" fill="#F5DAC0" stroke="#4D443D" stroke-width="0.8"/><rect x="238" y="628" width="40" height="18" rx="6" fill="#C3D6EB" stroke="#4D443D" stroke-width="0.8"/><rect x="286" y="628" width="40" height="18" rx="6" fill="#E4CEE3" stroke="#4D443D" stroke-width="0.8"/><rect x="334" y="628" width="40" height="18" rx="6" fill="#C0DFDA" stroke="#4D443D" stroke-width="0.8"/><rect x="382" y="628" width="40" height="18" rx="6" fill="#F7F1EC" stroke="#4D443D" stroke-width="0.8"/>
+
+    <!-- 3. CENTER: DESKTOP DASHBOARD (AGS Dashboard.tsx) -->
+    <rect x="466" y="66" width="388" height="634" rx="24" fill="#161311" fill-opacity="0.95" stroke="#4D443D" stroke-width="1"/>
+    <text x="490" y="102" fill="#ECE4DE" font-family="sans-serif" font-size="15" font-weight="700">Desktop Dashboard</text>
+    <rect x="756" y="84" width="76" height="24" rx="12" fill="#312B27" stroke="#4D443D" stroke-width="1"/>
+    <text x="794" y="100" text-anchor="middle" fill="#C6B9AF" font-family="sans-serif" font-size="11">Pinned</text>
+
+    <!-- System Monitor Card -->
+    <rect x="484" y="122" width="352" height="216" rx="20" fill="#26211E" stroke="#4D443D" stroke-width="1"/>
+    <text x="504" y="148" fill="#ECE4DE" font-family="sans-serif" font-size="13" font-weight="600">System Monitor</text>
+    <text x="816" y="148" text-anchor="end" fill="#C6B9AF" font-family="monospace" font-size="11">NVIDIA / AMD</text>
+    <rect x="500" y="162" width="102" height="114" rx="14" fill="#1E1A17" stroke="#4D443D" stroke-width="1"/>
+    <rect x="609" y="162" width="102" height="114" rx="14" fill="#1E1A17" stroke="#4D443D" stroke-width="1"/>
+    <rect x="718" y="162" width="102" height="114" rx="14" fill="#1E1A17" stroke="#4D443D" stroke-width="1"/>
+    
+    <g>
+      <circle cx="551" cy="200" r="28" fill="none" stroke="#3D3631" stroke-width="6"/>
+      <circle cx="551" cy="200" r="28" fill="none" stroke="#E6C2A3" stroke-width="6"
+              stroke-linecap="round" stroke-dasharray="59.8 175.9"
+              transform="rotate(-90 551 200)"/>
+      <text x="551" y="204" text-anchor="middle" fill="#ECE4DE" font-family="monospace" font-size="13" font-weight="700">34%</text>
+      <text x="551" y="248" text-anchor="middle" fill="#ECE4DE" font-family="sans-serif" font-size="12" font-weight="600">CPU</text>
+      <text x="551" y="264" text-anchor="middle" fill="#C6B9AF" font-family="monospace" font-size="11">48°C</text>
+    </g>
+    
+    <g>
+      <circle cx="660" cy="200" r="28" fill="none" stroke="#3D3631" stroke-width="6"/>
+      <circle cx="660" cy="200" r="28" fill="none" stroke="#E6C2A3" stroke-width="6"
+              stroke-linecap="round" stroke-dasharray="91.5 175.9"
+              transform="rotate(-90 660 200)"/>
+      <text x="660" y="204" text-anchor="middle" fill="#ECE4DE" font-family="monospace" font-size="13" font-weight="700">52%</text>
+      <text x="660" y="248" text-anchor="middle" fill="#ECE4DE" font-family="sans-serif" font-size="12" font-weight="600">RAM</text>
+      <text x="660" y="264" text-anchor="middle" fill="#C6B9AF" font-family="monospace" font-size="11">8.3/16G</text>
+    </g>
+    
+    <g>
+      <circle cx="769" cy="200" r="28" fill="none" stroke="#3D3631" stroke-width="6"/>
+      <circle cx="769" cy="200" r="28" fill="none" stroke="#E6C2A3" stroke-width="6"
+              stroke-linecap="round" stroke-dasharray="49.3 175.9"
+              transform="rotate(-90 769 200)"/>
+      <text x="769" y="204" text-anchor="middle" fill="#ECE4DE" font-family="monospace" font-size="13" font-weight="700">28%</text>
+      <text x="769" y="248" text-anchor="middle" fill="#ECE4DE" font-family="sans-serif" font-size="12" font-weight="600">GPU</text>
+      <text x="769" y="264" text-anchor="middle" fill="#C6B9AF" font-family="monospace" font-size="11">44°C</text>
+    </g>
+    <rect x="500" y="286" width="320" height="38" rx="12" fill="#1E1A17"/>
+    <text x="514" y="302" fill="#C6B9AF" font-family="sans-serif" font-size="11">Root Storage (/)</text>
+    <text x="806" y="302" text-anchor="end" fill="#ECE4DE" font-family="monospace" font-size="11">148 / 512 GB</text>
+    <rect x="514" y="311" width="292" height="6" rx="3" fill="#3D3631"/>
+    <rect x="514" y="311" width="96" height="6" rx="3" fill="#E6C2A3"/>
+
+    <!-- Clock + Weather Card -->
+    <rect x="484" y="352" width="352" height="134" rx="20" fill="#26211E" stroke="#4D443D" stroke-width="1"/>
+    <text x="506" y="408" fill="#E6C2A3" font-family="monospace" font-size="40" font-weight="700">13:58</text>
+    <text x="506" y="432" fill="#C6B9AF" font-family="sans-serif" font-size="12">Monday, 14 December</text>
+    <text x="506" y="458" fill="#978A80" font-family="monospace" font-size="11">Mo Tu We Th Fr Sa Su</text>
+    <rect x="684" y="370" width="134" height="96" rx="16" fill="#1E1A17" stroke="#4D443D" stroke-width="1"/>
+    <text x="802" y="402" text-anchor="end" fill="#ECE4DE" font-family="monospace" font-size="22" font-weight="700">-2°C</text>
+    <text x="802" y="424" text-anchor="end" fill="#ECE4DE" font-family="sans-serif" font-size="11.5">Partly cloudy</text>
+    <text x="802" y="446" text-anchor="end" fill="#C6B9AF" font-family="monospace" font-size="10.5">Open-Meteo</text>
+
+    <!-- Media Player Card -->
+    <rect x="484" y="500" width="352" height="182" rx="20" fill="#26211E" stroke="#4D443D" stroke-width="1"/>
+    <text x="504" y="526" fill="#ECE4DE" font-family="sans-serif" font-size="13" font-weight="600">Now Playing</text>
+    <text x="816" y="526" text-anchor="end" fill="#C6B9AF" font-family="monospace" font-size="11">MPRIS</text>
+    <rect x="504" y="540" width="60" height="60" rx="14" fill="#5B3F26" stroke="#4D443D" stroke-width="1"/>
+    <text x="534" y="578" text-anchor="middle" fill="#FFE0C4" font-family="sans-serif" font-size="24">♪</text>
+    <text x="578" y="564" fill="#ECE4DE" font-family="sans-serif" font-size="14" font-weight="600">Midnight Architecture</text>
+    <text x="578" y="584" fill="#C6B9AF" font-family="sans-serif" font-size="12">Nils Frahm · Spotify</text>
+    <rect x="504" y="616" width="312" height="7" rx="3.5" fill="#3D3631"/>
+    <rect x="504" y="616" width="144" height="7" rx="3.5" fill="#E6C2A3"/>
+    <circle cx="648" cy="619.5" r="7" fill="#E6C2A3" stroke="#26211E" stroke-width="2"/>
+    <circle cx="606" cy="654" r="16" fill="#483A30" stroke="#4D443D" stroke-width="1"/>
+    <text x="606" y="659" text-anchor="middle" fill="#F1E0D2" font-family="sans-serif" font-size="12">⏮</text>
+    <circle cx="660" cy="654" r="20" fill="#E6C2A3"/>
+    <text x="660" y="660" text-anchor="middle" fill="#412A16" font-family="sans-serif" font-size="14" font-weight="700">⏸</text>
+    <circle cx="714" cy="654" r="16" fill="#483A30" stroke="#4D443D" stroke-width="1"/>
+    <text x="714" y="659" text-anchor="middle" fill="#F1E0D2" font-family="sans-serif" font-size="12">⏭</text>
+
+    <!-- 4. RIGHT: QUICK SETTINGS (AGS QuickSettings.tsx) -->
+    <rect x="870" y="66" width="390" height="634" rx="24" fill="#161311" fill-opacity="0.96" stroke="#4D443D" stroke-width="1"/>
+    <text x="894" y="102" fill="#ECE4DE" font-family="sans-serif" font-size="15" font-weight="700">Quick Settings</text>
+
+    <!-- 5-Swatch Theme Picker -->
+    <rect x="888" y="118" width="354" height="86" rx="20" fill="#26211E" stroke="#4D443D" stroke-width="1"/>
+    <text x="904" y="136" fill="#ECE4DE" font-family="sans-serif" font-size="11.5" font-weight="600">Material Palette</text>
+    
+        
+        <circle cx="918" cy="161" r="14" fill="#E2E2E2" stroke="#100D0B" stroke-width="2"/>
+        
+        <text x="918" y="186" text-anchor="middle" fill="#C6B9AF" font-family="sans-serif" font-size="9.5">Graphite</text>
+        
+        <circle cx="980" cy="161" r="14" fill="#D0BCFF" stroke="#100D0B" stroke-width="2"/>
+        
+        <text x="980" y="186" text-anchor="middle" fill="#C6B9AF" font-family="sans-serif" font-size="9.5">Amethyst</text>
+        
+        <circle cx="1042" cy="161" r="14" fill="#A8C7FA" stroke="#100D0B" stroke-width="2"/>
+        
+        <text x="1042" y="186" text-anchor="middle" fill="#C6B9AF" font-family="sans-serif" font-size="9.5">Slate</text>
+        
+        <circle cx="1104" cy="161" r="14" fill="#A6D3B8" stroke="#100D0B" stroke-width="2"/>
+        
+        <text x="1104" y="186" text-anchor="middle" fill="#C6B9AF" font-family="sans-serif" font-size="9.5">Sage</text>
+        <rect x="1142" y="142" width="48" height="50" rx="12" fill="#312B27" stroke="#E6C2A3" stroke-width="1.5"/>
+        <circle cx="1166" cy="161" r="14" fill="#E6C2A3" stroke="#100D0B" stroke-width="2"/>
+        <text x="1166" y="166" text-anchor="middle" fill="#141414" font-family="sans-serif" font-size="12" font-weight="700">✓</text>
+        <text x="1166" y="186" text-anchor="middle" fill="#C6B9AF" font-family="sans-serif" font-size="9.5">Mocha</text>
+
+    <!-- MD3 Pill Toggles -->
+    <rect x="888" y="218" width="171" height="50" rx="25" fill="#E6C2A3"/>
+    <text x="910" y="241" fill="#412A16" font-family="sans-serif" font-size="12.5" font-weight="700">Wi-Fi</text>
+    <text x="910" y="257" fill="#412A16" fill-opacity="0.82" font-family="sans-serif" font-size="10.5">EndeavourNet</text>
+
+    <rect x="1071" y="218" width="171" height="50" rx="25" fill="#E6C2A3"/>
+    <text x="1093" y="241" fill="#412A16" font-family="sans-serif" font-size="12.5" font-weight="700">Bluetooth</text>
+    <text x="1093" y="257" fill="#412A16" fill-opacity="0.82" font-family="sans-serif" font-size="10.5">Active</text>
+
+    <rect x="888" y="278" width="171" height="50" rx="25" fill="#312B27" stroke="#4D443D" stroke-width="1"/>
+    <text x="910" y="301" fill="#ECE4DE" font-family="sans-serif" font-size="12.5" font-weight="600">Do Not Disturb</text>
+    <text x="910" y="317" fill="#C6B9AF" font-family="sans-serif" font-size="10.5">Allowing</text>
+
+    <rect x="1071" y="278" width="171" height="50" rx="25" fill="#312B27" stroke="#4D443D" stroke-width="1"/>
+    <text x="1093" y="301" fill="#ECE4DE" font-family="sans-serif" font-size="12.5" font-weight="600">Night Light</text>
+    <text x="1093" y="317" fill="#C6B9AF" font-family="sans-serif" font-size="10.5">hyprsunset 4200K</text>
+
+    <rect x="888" y="338" width="354" height="44" rx="22" fill="#5B3F26" stroke="#4D443D" stroke-width="1"/>
+    <text x="910" y="365" fill="#FFE0C4" font-family="sans-serif" font-size="12.5" font-weight="600">Power Profile</text>
+    <text x="1220" y="365" text-anchor="end" fill="#FFE0C4" font-family="monospace" font-size="12">Balanced</text>
+
+    <!-- Volume & Brightness Sliders -->
+    <rect x="888" y="396" width="354" height="96" rx="20" fill="#26211E" stroke="#4D443D" stroke-width="1"/>
+    <text x="908" y="428" fill="#ECE4DE" font-family="sans-serif" font-size="12">Volume</text>
+    <rect x="966" y="420" width="214" height="8" rx="4" fill="#3D3631"/>
+    <rect x="966" y="420" width="154" height="8" rx="4" fill="#E6C2A3"/>
+    <circle cx="1120" cy="424" r="7" fill="#E6C2A3" stroke="#26211E" stroke-width="2"/>
+    <text x="1222" y="428" text-anchor="end" fill="#C6B9AF" font-family="monospace" font-size="11.5">72%</text>
+
+    <text x="908" y="468" fill="#ECE4DE" font-family="sans-serif" font-size="12">Bright</text>
+    <rect x="966" y="460" width="214" height="8" rx="4" fill="#3D3631"/>
+    <rect x="966" y="460" width="182" height="8" rx="4" fill="#E6C2A3"/>
+    <circle cx="1148" cy="464" r="7" fill="#E6C2A3" stroke="#26211E" stroke-width="2"/>
+    <text x="1222" y="468" text-anchor="end" fill="#C6B9AF" font-family="monospace" font-size="11.5">85%</text>
+
+    <!-- Notification Center -->
+    <rect x="888" y="506" width="354" height="176" rx="20" fill="#26211E" stroke="#4D443D" stroke-width="1"/>
+    <text x="908" y="534" fill="#ECE4DE" font-family="sans-serif" font-size="13" font-weight="600">Notifications</text>
+    <text x="1222" y="534" text-anchor="end" fill="#E6C2A3" font-family="sans-serif" font-size="11.5" font-weight="600">Clear all</text>
+    <rect x="904" y="548" width="322" height="54" rx="14" fill="#1E1A17" stroke="#4D443D" stroke-width="1"/>
+    <text x="918" y="570" fill="#E6C2A3" font-family="sans-serif" font-size="11.5" font-weight="700">Theme Engine</text>
+    <text x="918" y="590" fill="#C6B9AF" font-family="sans-serif" font-size="11.5">Switched palette to Mocha</text>
+    <rect x="904" y="612" width="322" height="54" rx="14" fill="#1E1A17" stroke="#4D443D" stroke-width="1"/>
+    <text x="918" y="634" fill="#E6C2A3" font-family="sans-serif" font-size="11.5" font-weight="700">Clipboard (cliphist)</text>
+    <text x="918" y="654" fill="#C6B9AF" font-family="sans-serif" font-size="11.5">Area screenshot copied to clipboard</text>
+  </g>
+</svg>

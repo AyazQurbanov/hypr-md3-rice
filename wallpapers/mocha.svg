@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#100D0B"/>
+      <stop offset="55%" stop-color="#161311"/>
+      <stop offset="100%" stop-color="#1E1A17"/>
+    </linearGradient>
+    <radialGradient id="orbA" cx="70%" cy="30%" r="52%">
+      <stop offset="0%" stop-color="#5B3F26" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#26211E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#161311" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="24%" cy="80%" r="48%">
+      <stop offset="0%" stop-color="#483A30" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#1E1A17" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#161311" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="accentGlow" cx="70%" cy="30%" r="24%">
+      <stop offset="0%" stop-color="#E6C2A3" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#E6C2A3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#orbA)"/>
+  <rect width="1920" height="1080" fill="url(#orbB)"/>
+  <rect width="1920" height="1080" fill="url(#accentGlow)"/>
+  <!-- Minimalist Material Design 3 geometric tonal arcs -->
+  <g fill="none" stroke="#4D443D" stroke-opacity="0.34" stroke-width="1.5">
+    <circle cx="1344" cy="324" r="340"/>
+    <circle cx="1344" cy="324" r="520" stroke-opacity="0.20"/>
+    <circle cx="460" cy="864" r="410" stroke-opacity="0.22"/>
+  </g>
+  <!-- Subtle MD3 organic pill ribbon -->
+  <rect x="541" y="386" width="760" height="220" rx="110"
+        fill="#26211E" fill-opacity="0.26"
+        stroke="#4D443D" stroke-opacity="0.28" stroke-width="1.2"
+        transform="rotate(-14 921 496)"/>
+</svg>

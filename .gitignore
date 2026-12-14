@@ -1,0 +1,8 @@
+# Generated / local artifacts
+config/ags/style/compiled.css
+node_modules/
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*.log
